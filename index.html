@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Playground</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🔐 Cipher Playground</h1>
+    <p>Classical Cryptography Simulator</p>
+</header>
+
+<nav class="navbar">
+
+```
+<button class="nav-btn active"
+        onclick="showPage('introPage',this)">
+    Introduction
+</button>
+
+<button class="nav-btn"
+        onclick="showPage('playgroundPage',this)">
+    Cipher Playground
+</button>
+```
+
+</nav>
+
+<!-- INTRODUCTION PAGE -->
+
+<div id="introPage" class="page active-page">
+
+```
+<div class="intro-card">
+
+    <h2>Introduction to Classical Cryptography</h2>
+
+    <p>
+        Cryptography is the process of protecting information by
+        converting readable text (Plaintext) into secret text
+        (Ciphertext).
+    </p>
+
+    <div class="cipher-info">
+
+        <h3>Monoalphabetic Cipher</h3>
+
+        <p>
+            Each letter is replaced by another fixed letter
+            according to a substitution alphabet.
+        </p>
+
+        <ul>
+            <li>Simple substitution technique</li>
+            <li>One-to-one letter mapping</li>
+            <li>Easy to implement</li>
+        </ul>
+
+    </div>
+
+    <div class="cipher-info">
+
+        <h3>Playfair Cipher</h3>
+
+        <p>
+            Encrypts letters in pairs using a 5×5 matrix
+            generated from a keyword.
+        </p>
+
+        <ul>
+            <li>Digraph substitution cipher</li>
+            <li>Uses letter pairs</li>
+            <li>More secure than simple substitution</li>
+        </ul>
+
+    </div>
+
+    <div class="cipher-info">
+
+        <h3>Hill Cipher</h3>
+
+        <p>
+            Uses matrix multiplication and modulo arithmetic
+            for encryption and decryption.
+        </p>
+
+        <ul>
+            <li>Matrix based encryption</li>
+            <li>Uses modular arithmetic</li>
+            <li>Mathematically stronger cipher</li>
+        </ul>
+
+    </div>
+
+    <button class="start-btn"
+            onclick="showPageById('playgroundPage')">
+        Start Cipher Playground →
+    </button>
+
+</div>
+```
+
+</div>
+
+<!-- PLAYGROUND PAGE -->
+
+<div id="playgroundPage" class="page">
+
+```
+<div class="container">
+
+    <div class="cipher-selector">
+
+        <button class="cipher-btn active-cipher"
+                onclick="selectCipher('mono',this)">
+            Monoalphabetic
+        </button>
+
+        <button class="cipher-btn"
+                onclick="selectCipher('playfair',this)">
+            Playfair
+        </button>
+
+        <button class="cipher-btn"
+                onclick="selectCipher('hill',this)">
+            Hill
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2 id="cipherTitle">MONOALPHABETIC CIPHER</h2>
+
+        <div class="info-box">
+            <p><strong>Type:</strong> <span id="cipherType"></span></p>
+            <p id="cipherDescription"></p>
+        </div>
+
+        <label>Message</label>
+
+        <textarea id="messageInput"
+                  onkeyup="runCipher()"></textarea>
+
+        <label id="keyLabel">Key</label>
+
+        <input type="text"
+               id="keyInput"
+               onkeyup="runCipher()">
+
+        <small id="keyHelp"></small>
+
+        <div class="mode-buttons">
+
+            <button id="encryptBtn"
+                    class="active-mode"
+                    onclick="setMode('encrypt')">
+                Encrypt
+            </button>
+
+            <button id="decryptBtn"
+                    onclick="setMode('decrypt')">
+                Decrypt
+            </button>
+
+        </div>
+
+        <input type="hidden"
+               id="mode"
+               value="encrypt">
+
+        <label>Output</label>
+
+        <div id="resultBox" class="result-box">
+            Result appears here...
+        </div>
+
+        <button class="copy-btn"
+                onclick="copyOutput()">
+            Copy Output
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Trace Table</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Step</th>
+                    <th>Input</th>
+                    <th>Rule</th>
+                    <th>Output</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="traceTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
